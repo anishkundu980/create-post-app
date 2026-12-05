@@ -1,0 +1,18 @@
+async function uploadFile(buffer) {
+
+
+    const { default: ImageKit } = await import('@imagekit/nodejs');
+    const imagekit = new ImageKit({
+        privateKey: process.env.IMAGEKIT_PRIVATE_KEY
+    });
+
+    console.log(buffer);
+
+    const result = await imagekit.files.upload({
+        file: buffer.toString('base64'),
+        fileName: "image.jpg"
+    })
+return result;
+}
+
+module.exports = uploadFile;
